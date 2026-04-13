@@ -1,0 +1,20 @@
+/* ============================================================
+   ESTILOS DO APP PAGINA_INICIAL — Meu Projeto
+   ============================================================ */
+
+/* Sidebar link ativo */
+.sidebar-link.active {
+    color: white;
+    background-color: rgba(99, 102, 241, 0.2);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+/* Hover nos cards de estatísticas */
+.stat-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+.stat-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}

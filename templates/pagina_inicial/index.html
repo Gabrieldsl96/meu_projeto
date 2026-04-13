@@ -1,0 +1,130 @@
+{% extends 'base_dashboard.html' %}
+{% load static %}
+
+{% block title %}Dashboard — Meu Projeto{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block nav_dashboard %}text-white bg-indigo-600/20 border border-indigo-500/30{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'pagina_inicial/css/pagina_inicial.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+    <!-- Boas-vindas -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 flex items-center gap-5">
+        <div class="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg text-white text-2xl font-bold uppercase">
+            {{ request.user.username|first }}
+        </div>
+        <div class="min-w-0">
+            <h2 class="text-xl font-bold text-gray-900 truncate">
+                Olá, {{ request.user.get_full_name|default:request.user.username }}! 👋
+            </h2>
+            <p class="text-gray-500 text-sm mt-0.5">
+                Bem-vindo ao painel de controle. Tudo certo por aqui!
+            </p>
+        </div>
+        <div class="ml-auto hidden md:block">
+            <span class="inline-flex items-center gap-1.5 bg-green-50 text-green-700 text-xs font-medium px-3 py-1.5 rounded-full border border-green-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                Sistema ativo
+            </span>
+        </div>
+    </div>
+
+    <!-- Cards de estatísticas -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+
+        <!-- Card: Módulos -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 hover:shadow-md transition-shadow">
+            <div class="flex items-start justify-between">
+                <div>
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Módulos</p>
+                    <p class="text-3xl font-bold text-gray-900 mt-2">0</p>
+                    <p class="text-xs text-gray-400 mt-1">Instalados no sistema</p>
+                </div>
+                <div class="w-11 h-11 bg-blue-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card: Usuários -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 hover:shadow-md transition-shadow">
+            <div class="flex items-start justify-between">
+                <div>
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Usuários</p>
+                    <p class="text-3xl font-bold text-gray-900 mt-2">1</p>
+                    <p class="text-xs text-gray-400 mt-1">Cadastrados no sistema</p>
+                </div>
+                <div class="w-11 h-11 bg-indigo-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card: Status -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 hover:shadow-md transition-shadow">
+            <div class="flex items-start justify-between">
+                <div>
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Status</p>
+                    <p class="text-3xl font-bold text-green-600 mt-2">Ativo</p>
+                    <p class="text-xs text-gray-400 mt-1">Sistema operacional</p>
+                </div>
+                <div class="w-11 h-11 bg-green-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card: Versão -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 hover:shadow-md transition-shadow">
+            <div class="flex items-start justify-between">
+                <div>
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Versão</p>
+                    <p class="text-3xl font-bold text-gray-900 mt-2">1.0</p>
+                    <p class="text-xs text-gray-400 mt-1">Versão atual</p>
+                </div>
+                <div class="w-11 h-11 bg-purple-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-5 5a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 10V5a2 2 0 012-2z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estado vazio: Nenhum módulo -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-12 text-center">
+        <div class="inline-flex items-center justify-center w-20 h-20 bg-gray-100 rounded-2xl mb-5">
+            <svg class="w-10 h-10 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+            </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-gray-800 mb-2">Nenhum módulo instalado</h3>
+        <p class="text-gray-500 text-sm max-w-sm mx-auto leading-relaxed">
+            Os módulos do sistema aparecerão no menu lateral conforme forem sendo desenvolvidos e adicionados ao projeto.
+        </p>
+        <div class="mt-6 inline-flex items-center gap-2 text-xs text-gray-400 bg-gray-50 px-4 py-2 rounded-full border border-gray-200">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Use <code class="font-mono bg-gray-100 px-1 rounded">python manage.py startapp nome_modulo</code> para criar novos módulos
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'pagina_inicial/js/sidebar.js' %}"></script>
+{% endblock %}
